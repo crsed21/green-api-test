@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #20352b;
+  background: #f5f8f6;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { max-width: 1040px; margin: 0 auto; padding: 36px 24px; }
+.brand { color: #258648; font-weight: 800; letter-spacing: 2px; margin: 0 0 12px; }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); }
+.subtitle, footer { color: #64746b; font-size: 14px; }
+.subtitle { margin: 10px 0 28px; }
+.workspace { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; }
+.mode-panel { border: 1px solid #bdccc2; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; background: #fff; }
+.mode-panel label { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; }
+.mode-panel input { width: 18px; height: 18px; accent-color: #288a4b; }
+.mode-panel p { font-size: 13px; color: #64746b; margin: 8px 0 0; }
+.controls { display: grid; gap: 24px; }
+section { min-width: 0; }
+h2 { font-size: 16px; margin: 0 0 14px; }
+label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+input, textarea, button { width: 100%; font: inherit; border-radius: 7px; }
+input, textarea { border: 1px solid #bdccc2; background: white; padding: 11px 12px; color: #20352b; }
+input::placeholder, textarea::placeholder { color: #78847d; opacity: 1; }
+textarea { display: block; resize: vertical; }
+button { padding: 12px; border: 1px solid #247e45; background: #288a4b; color: white; font-weight: 600; cursor: pointer; margin-top: 12px; }
+button:hover { background: #1f713c; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #74b78a; outline-offset: 3px; }
+details { margin: 12px 0; font-size: 13px; }
+summary { cursor: pointer; color: #456b53; }
+.actions { display: grid; gap: 0; }
+.response-panel { display: flex; flex-direction: column; padding: 22px; border: 1px solid #d7e2da; border-radius: 12px; background: #fff; }
+.response-panel h2 label { font-size: 16px; margin: 0; }
+#status { min-height: 36px; margin: 0 0 14px; color: #64746b; font-size: 13px; overflow-wrap: anywhere; }
+#status[data-state="error"] { color: #a32828; }
+#status[data-state="success"] { color: #247e45; }
+#response { flex: 1; min-height: 430px; font: 13px/1.6 Consolas, monospace; background: #f9fbfa; }
+footer { margin-top: 24px; }
+@media (max-width: 720px) {
+  .container { padding: 24px 16px; }
+  .workspace { grid-template-columns: 1fr; }
+  #response { min-height: 340px; }
+}

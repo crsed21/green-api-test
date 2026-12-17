@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>GREEN-API — тестовое задание</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="brand">GREEN-API</p>
+      <h1>Проверка методов API</h1>
+      <p class="subtitle">Подключите инстанс, выполните запрос и посмотрите ответ.</p>
+    </header>
+
+    <aside class="mode-panel">
+      <label for="demo-mode"><input id="demo-mode" type="checkbox"> Деморежим — без подключения к WhatsApp</label>
+      <p id="mode-description">Реальные запросы к GREEN-API. Введите параметры вашего инстанса.</p>
+    </aside>
+    <div class="workspace">
+      <div class="controls">
+        <section aria-labelledby="connection-title">
+          <h2 id="connection-title">Подключение</h2>
+          <label for="instance">idInstance</label>
+          <input id="instance" inputmode="numeric" autocomplete="off" placeholder="ID из личного кабинета">
+          <label for="token">ApiTokenInstance</label>
+          <input id="token" type="password" autocomplete="off" placeholder="Токен из личного кабинета">
+          <details>
+            <summary>Адрес API</summary>
+            <label for="api-url">apiUrl из личного кабинета</label>
+            <input id="api-url" type="url" value="https://api.green-api.com" spellcheck="false">
+          </details>
+          <div class="actions">
+            <button type="button" data-method="getSettings">getSettings</button>
+            <button type="button" data-method="getStateInstance">getStateInstance</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="message-title">
+          <h2 id="message-title">Текстовое сообщение</h2>
+          <label for="message-phone">Номер получателя с кодом страны</label>
+          <input id="message-phone" type="tel" placeholder="77001234567" autocomplete="off">
+          <label for="message">Сообщение</label>
+          <textarea id="message" rows="3" maxlength="20000" placeholder="Hello World!"></textarea>
+          <button type="button" data-method="sendMessage">sendMessage</button>
+        </section>
+
+        <section aria-labelledby="file-title">
+          <h2 id="file-title">Файл по ссылке</h2>
+          <label for="file-phone">Номер получателя с кодом страны</label>
+          <input id="file-phone" type="tel" placeholder="77001234567" autocomplete="off">
+          <label for="file-url">Прямая ссылка на файл</label>
+          <input id="file-url" type="url" placeholder="https://example.com/photo.jpg" spellcheck="false">
+          <details>
+            <summary>Указать имя файла вручную</summary>
+            <label for="file-name">Имя с расширением</label>
+            <input id="file-name" placeholder="photo.jpg">
+          </details>
+          <button type="button" data-method="sendFileByUrl">sendFileByUrl</button>
+        </section>
+      </div>
+
+      <section class="response-panel" aria-labelledby="response-title">
+        <h2 id="response-title"><label for="response">Ответ API</label></h2>
+        <p id="status" role="status" aria-live="polite">Запросы ещё не выполнялись</p>
+        <textarea id="response" readonly spellcheck="false" placeholder="Здесь появится ответ выбранного метода"></textarea>
+      </section>
+    </div>
+    <footer>Учебный проект · Токен не сохраняется приложением.</footer>
+  </main>
+</body>
+</html>
