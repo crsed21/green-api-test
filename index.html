@@ -6,24 +6,27 @@
   <meta name="referrer" content="no-referrer">
   <title>GREEN-API | Проверка методов</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/libphonenumber-js.min.js" defer></script>
+  <script src="phone.js" defer></script>
+  <script src="country-picker.js" defer></script>
+  <script src="response-view.js" defer></script>
+  <script src="particle-heading.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <main class="container">
-    <header>
-      <p class="brand">GREEN-API</p>
-      <h1>Проверка методов API</h1>
-      <p class="subtitle">Подключите инстанс, выполните запрос и посмотрите ответ.</p>
+    <header class="page-header">
+      <div class="topbar"><h1 class="brand">GREEN<span>-API</span></h1></div>
     </header>
 
     <aside class="mode-panel">
-      <label for="demo-mode"><input id="demo-mode" type="checkbox"> Деморежим без подключения к WhatsApp</label>
-      <p id="mode-description">Реальные запросы к GREEN-API. Введите параметры вашего инстанса.</p>
+      <label for="demo-mode"><input id="demo-mode" type="checkbox" aria-describedby="mode-description"><span>Деморежим</span></label>
+      <p id="mode-description">Реальные запросы</p>
     </aside>
     <div class="workspace">
       <div class="controls">
         <section aria-labelledby="connection-title">
-          <h2 id="connection-title">Подключение</h2>
+          <div class="section-heading"><span class="section-index" aria-hidden="true">01</span><h2 id="connection-title">Подключение</h2></div>
           <label for="instance">idInstance</label>
           <input id="instance" inputmode="numeric" autocomplete="off" placeholder="ID из личного кабинета">
           <label for="token">ApiTokenInstance</label>
@@ -34,42 +37,53 @@
             <input id="api-url" type="url" value="https://api.green-api.com" spellcheck="false">
           </details>
           <div class="actions">
-            <button type="button" data-method="getSettings">getSettings</button>
-            <button type="button" data-method="getStateInstance">getStateInstance</button>
+            <button type="button" data-method="getSettings"><span>Получить настройки</span><code>getSettings</code></button>
+            <button type="button" data-method="getStateInstance"><span>Проверить состояние</span><code>getStateInstance</code></button>
           </div>
         </section>
 
         <section aria-labelledby="message-title">
-          <h2 id="message-title">Текстовое сообщение</h2>
-          <label for="message-phone">Номер получателя с кодом страны</label>
-          <input id="message-phone" type="tel" placeholder="77001234567" autocomplete="off">
+          <div class="section-heading"><span class="section-index" aria-hidden="true">02</span><h2 id="message-title">Текстовое сообщение</h2></div>
+          <div class="phone-row"><div>
+          <label for="message-country">Страна и код</label>
+          <select id="message-country" data-country-for="message-phone"><option value="KZ">Казахстан (+7)</option></select>
+          </div><div><label for="message-phone">Номер получателя</label>
+          <input id="message-phone" type="tel" inputmode="tel" placeholder="+7 (***) *** ** **" autocomplete="off">
+          </div></div>
           <label for="message">Сообщение</label>
-          <textarea id="message" rows="3" maxlength="20000" placeholder="Hello World!"></textarea>
-          <button type="button" data-method="sendMessage">sendMessage</button>
+          <textarea id="message" rows="3" maxlength="20000" placeholder="Введите текст для получателя"></textarea>
+          <button type="button" data-method="sendMessage"><span>Отправить сообщение</span><code>sendMessage</code></button>
         </section>
 
         <section aria-labelledby="file-title">
-          <h2 id="file-title">Файл по ссылке</h2>
-          <label for="file-phone">Номер получателя с кодом страны</label>
-          <input id="file-phone" type="tel" placeholder="77001234567" autocomplete="off">
+          <div class="section-heading"><span class="section-index" aria-hidden="true">03</span><h2 id="file-title">Отправить файл в WhatsApp</h2></div>
+          <div class="phone-row"><div>
+          <label for="file-country">Страна и код</label>
+          <select id="file-country" data-country-for="file-phone"><option value="KZ">Казахстан (+7)</option></select>
+          </div><div><label for="file-phone">Номер получателя</label>
+          <input id="file-phone" type="tel" inputmode="tel" placeholder="+7 (***) *** ** **" autocomplete="off">
+          </div></div>
           <label for="file-url">Прямая ссылка на файл</label>
-          <input id="file-url" type="url" placeholder="https://example.com/photo.jpg" spellcheck="false">
+          <input id="file-url" type="url" placeholder="https://example.com/photo.jpg" spellcheck="false" aria-describedby="file-hint">
+          <p id="file-hint" class="field-hint">Доступ к файлу без авторизации.</p>
           <details>
             <summary>Указать имя файла вручную</summary>
             <label for="file-name">Имя с расширением</label>
             <input id="file-name" placeholder="photo.jpg">
           </details>
-          <button type="button" data-method="sendFileByUrl">sendFileByUrl</button>
+          <button type="button" data-method="sendFileByUrl"><span>Отправить файл</span><code>sendFileByUrl</code></button>
         </section>
       </div>
 
       <section class="response-panel" aria-labelledby="response-title">
-        <h2 id="response-title"><label for="response">Ответ API</label></h2>
-        <p id="status" role="status" aria-live="polite">Запросы ещё не выполнялись</p>
-        <textarea id="response" readonly spellcheck="false" placeholder="Здесь появится ответ выбранного метода"></textarea>
+        <div class="response-heading"><h2 id="response-title">Ответ API</h2><button type="button" id="copy-response" disabled>Скопировать ответ</button></div>
+        <div class="response-meta"><code id="response-method">Метод не выбран</code><span id="response-http">Без запроса</span></div>
+        <p id="status" role="status" aria-live="polite" aria-atomic="true" data-state="idle"></p>
+        <textarea id="response" hidden readonly aria-label="Исходный ответ API" aria-busy="false"></textarea>
+        <pre id="response-view" data-empty="true" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="response-title" aria-describedby="status"><span class="empty-title">Ответ появится здесь</span></pre>
+        <p id="copy-status" role="status" class="field-hint"></p>
       </section>
     </div>
-    <footer>Учебный проект · Токен не сохраняется приложением.</footer>
   </main>
 </body>
 </html>
